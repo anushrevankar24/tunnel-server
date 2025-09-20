@@ -346,7 +346,14 @@ func (c *Config) GetWebSocketURL() string {
 	if c.UseHTTPS {
 		protocol = "wss"
 	}
-	return protocol + "://" + c.DomainName + "/agent/connect?id="
+	// Remove protocol from domain name if it exists
+	domain := c.DomainName
+	if strings.HasPrefix(domain, "http://") {
+		domain = strings.TrimPrefix(domain, "http://")
+	} else if strings.HasPrefix(domain, "https://") {
+		domain = strings.TrimPrefix(domain, "https://")
+	}
+	return protocol + "://" + domain + "/agent/connect?id="
 }
 
 // GetTunnelURL returns the tunnel URL for clients
@@ -355,7 +362,14 @@ func (c *Config) GetTunnelURL() string {
 	if c.UseHTTPS {
 		protocol = "https"
 	}
-	return protocol + "://" + c.DomainName + "/tunnel/"
+	// Remove protocol from domain name if it exists
+	domain := c.DomainName
+	if strings.HasPrefix(domain, "http://") {
+		domain = strings.TrimPrefix(domain, "http://")
+	} else if strings.HasPrefix(domain, "https://") {
+		domain = strings.TrimPrefix(domain, "https://")
+	}
+	return protocol + "://" + domain + "/tunnel/"
 }
 
 // PrintConfig prints the current configuration
